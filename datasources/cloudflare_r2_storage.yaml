@@ -1,0 +1,20 @@
+identity:
+  name: cloudflare_r2_storage
+  author: aopstudio
+  label:
+    en_US: Cloudflare R2 Storage
+    zh_Hans: Cloudflare R2 Storage
+description:
+  en_US: Get files from your Cloudflare R2 Storage bucket
+  zh_Hans: 从您的 Cloudflare R2 Storage 存储桶中获取文件
+
+parameters:
+
+output_schema:
+    type: object
+    properties:
+      file:
+        $ref: "https://dify.ai/schemas/v1/file.json"
+extra:
+  python:
+    source: datasources/cloudflare_r2_storage.py

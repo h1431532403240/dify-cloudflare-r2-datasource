@@ -1,0 +1,60 @@
+identity:
+  author: aopstudio
+  name: cloudflare_r2_storage
+  label:
+    en_US: Cloudflare R2 Storage
+    zh_Hans: Cloudflare R2 Storage
+  description:
+    en_US: Cloudflare R2 Storage Datasource
+    zh_Hans: Cloudflare R2 Storage 数据源
+  icon: icon.svg
+provider_type: online_drive
+help:
+  title:
+    en_US: Get your credentials from Cloudflare Dash
+    zh_Hans: 从 Cloudflare Dash 获取您的凭证
+  url:
+    en_US: https://dash.cloudflare.com/
+credentials_schema:
+  - name: secret_access_key
+    type: secret-input
+    required: true
+    label:
+      en_US: Secret Access Key
+      zh_Hans: 机密访问密钥
+    placeholder:
+      en_US: Enter your Cloudflare R2 Storage secret access key
+      zh_Hans: 输入您的 Cloudflare R2 Storage 机密访问密钥
+  - name: access_key_id
+    type: secret-input
+    required: true
+    label:
+      en_US: Access Key ID
+      zh_Hans: 访问密钥 ID
+    placeholder:
+      en_US: Enter your Cloudflare R2 Storage access key ID
+      zh_Hans: 输入您的 Cloudflare R2 Storage 访问密钥 ID
+  - name: region_name
+    type: text-input
+    required: true
+    label:
+      en_US: Region Name
+      zh_Hans: 区域名称
+    placeholder:
+      en_US: Enter your Cloudflare R2 Storage region name
+      zh_Hans: 输入您的 Cloudflare R2 Storage 区域名称
+  - name: account_id
+    type: text-input
+    required: true
+    label:
+      en_US: Account ID
+      zh_Hans: 账号ID
+    placeholder:
+      en_US: Enter your Cloudflare Account ID
+      zh_Hans: 输入您的 Cloudflare 账号ID
+
+datasources:
+  - datasources/cloudflare_r2_storage.yaml
+extra:
+  python:
+    source: provider/cloudflare_r2_storage.py
