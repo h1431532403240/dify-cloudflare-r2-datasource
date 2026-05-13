@@ -1,7 +1,7 @@
 # Cloudflare R2 Storage Datasource Plugin
 
 **Author**: aopstudio
-**Version**: 0.0.1
+**Version**: 0.0.3
 **Type**: datasource
 
 ## Introduction
@@ -13,6 +13,8 @@ This plugin integrates with Cloudflare R2 Storage, enabling automated access to 
 - **Browse R2 Buckets**: List all available R2 buckets in your Cloudflare account
 - **Browse Bucket Contents**: Navigate through folders and files within R2 buckets
 - **Download Files**: Retrieve files from R2 buckets for processing
+- **MIME Type Fallback**: Infer common MIME types from file extensions when R2 objects do not have Content-Type metadata
+- **Large File Streaming**: Download large R2 objects in batches instead of loading the whole file into plugin memory
 - **Folder Navigation**: Support for hierarchical folder structure browsing
 - **Pagination Support**: Efficiently handle large numbers of files with pagination
 
@@ -35,7 +37,8 @@ Before using this plugin, you need:
 2. **Set Permissions**:
    - Provide a token name
    - Attach policies that grant R2 access:
-     - `Admin Read only` (for read-only access to all buckets)
+     - Use the minimum read permissions required to list buckets, list objects, and read objects
+     - Scope the token to the target account and buckets where your Cloudflare plan and policy model allow it
    - Click "Create User API token"
 
 3. **Save Access Keys**:
@@ -46,6 +49,7 @@ Before using this plugin, you need:
    - **Secret Access Key**: Enter the Secret Access Key from your Cloudflare API token
    - **Region Name**: Enter your Cloudflare region (e.g., `wnam`, `enam`, `weur`, `eeur`, `apac`, `auto`)
    - **Account ID**: Enter your Cloudflare Account ID (you can get it from your address bar)
+   - **Bucket Name**: Optional. Enter one bucket name to restrict validation, browsing, and downloads to that bucket
    - Click "Save" to store the credentials
 
 ## Usage
@@ -99,6 +103,10 @@ To download a file:
 4. **Region connectivity issues**:
    - Verify the region name is correct (e.g., `auto`)
    - Ensure the bucket exists in the specified region
+
+5. **Import fails when files do not have Content-Type metadata**:
+   - This plugin infers MIME types from common file extensions before falling back to `application/octet-stream`
+   - If a file type is still rejected by Dify, set the object's Content-Type metadata in R2 or use a Dify-supported file extension
 
 ## Cloudflare Regions
 

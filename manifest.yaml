@@ -1,4 +1,4 @@
-version: 0.0.1
+version: 0.0.3
 type: plugin
 author: aopstudio
 name: cloudflare_r2_storage
@@ -16,7 +16,7 @@ plugins:
   datasources:
     - provider/cloudflare_r2_storage.yaml
 meta:
-  version: 0.0.1
+  version: 0.0.2
   arch:
     - amd64
     - arm64

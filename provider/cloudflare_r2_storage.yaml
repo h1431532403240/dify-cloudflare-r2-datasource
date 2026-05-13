@@ -52,6 +52,15 @@ credentials_schema:
     placeholder:
       en_US: Enter your Cloudflare Account ID
       zh_Hans: 输入您的 Cloudflare 账号ID
+  - name: bucket_name
+    type: text-input
+    required: false
+    label:
+      en_US: Bucket Name
+      zh_Hans: 存储桶名称
+    placeholder:
+      en_US: Optional. Restrict access to one Cloudflare R2 bucket
+      zh_Hans: 可选。仅允许访问一个 Cloudflare R2 存储桶
 
 datasources:
   - datasources/cloudflare_r2_storage.yaml
